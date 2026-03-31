@@ -1,0 +1,15 @@
+<footer class="sds-footer">
+  <div class="footer-left">
+    <span>{{metadata.productName}}</span>
+    <span>{{metadata.organizationName}}</span>
+  </div>
+  <div class="footer-right">
+    {{#if (eq metadata.regulationType "CHINA_GB")}}
+      <span>修订日期: {{section16_otherInfo.revisionDate}}</span>
+      <span>版本: {{metadata.version}}</span>
+    {{else}}
+      <span>Revision Date: {{section16_otherInfo.revisionDate}}</span>
+      <span>Version: {{metadata.version}}</span>
+    {{/if}}
+  </div>
+</footer>

@@ -1,0 +1,266 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ─── Enums ───────────────────────────────────────────────────────────────────
+
+enum IndustryType {
+  CHEMICAL_MANUFACTURING
+  TEXTILE_DYE
+  FOOD_BEVERAGE
+  // Phase 2
+  PACKAGING
+  COSMETICS
+  CLEANING
+  PAINTS_COATINGS
+  PHARMACEUTICAL
+
+  @@map("industry_type")
+}
+
+enum RegulationType {
+  OSHA_HAZCOM_2012
+  EU_CLP
+  CHINA_GB
+  GHS_REV10
+
+  @@map("regulation_type")
+}
+
+enum SdsStatus {
+  DRAFT
+  PUBLISHED
+
+  @@map("sds_status")
+}
+
+enum UserRole {
+  ADMIN
+  MEMBER
+
+  @@map("user_role")
+}
+
+enum OrgTier {
+  INDIVIDUAL
+  TEAM
+
+  @@map("org_tier")
+}
+
+enum SignalWord {
+  DANGER
+  WARNING
+  NONE
+
+  @@map("signal_word")
+}
+
+// ─── Auth.js Models ──────────────────────────────────────────────────────────
+
+model User {
+  id            String    @id @default(cuid())
+  name          String?
+  email         String    @unique
+  emailVerified DateTime? @map("email_verified")
+  image         String?
+  passwordHash  String?   @map("password_hash")
+  role          UserRole  @default(MEMBER)
+  createdAt     DateTime  @default(now()) @map("created_at")
+
+  organizationId String?       @map("organization_id")
+  organization   Organization? @relation(fields: [organizationId], references: [id], onDelete: SetNull)
+
+  accounts       Account[]
+  sessions       Session[]
+  authenticators Authenticator[]
+  products       Product[]     @relation("CreatedByUser")
+  sdsDocuments   SdsDocument[] @relation("SdsCreatedByUser")
+
+  @@index([organizationId])
+  @@map("users")
+}
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String  @map("user_id")
+  type              String
+  provider          String
+  providerAccountId String  @map("provider_account_id")
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String? @db.Text
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+  @@map("accounts")
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique @map("session_token")
+  userId       String   @map("user_id")
+  expires      DateTime
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("sessions")
+}
+
+model VerificationToken {
+  id         String   @id @default(cuid())
+  identifier String
+  token      String
+  expires    DateTime
+
+  @@unique([identifier, token])
+  @@map("verification_tokens")
+}
+
+model Authenticator {
+  credentialID         String  @id @map("credential_id")
+  userId               String  @map("user_id")
+  providerAccountId    String  @map("provider_account_id")
+  credentialPublicKey  String  @map("credential_public_key")
+  counter              Int
+  credentialDeviceType String  @map("credential_device_type")
+  credentialBackedUp   Boolean @map("credential_backed_up")
+  transports           String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, credentialID])
+  @@map("authenticators")
+}
+
+// ─── Business Models ─────────────────────────────────────────────────────────
+
+model Organization {
+  id                String         @id @default(cuid())
+  name              String
+  logoUrl           String?        @map("logo_url")
+  defaultRegulation RegulationType @default(GHS_REV10) @map("default_regulation")
+  tier              OrgTier        @default(INDIVIDUAL)
+  settingsJson      Json?          @map("settings_json")
+  createdAt         DateTime       @default(now()) @map("created_at")
+
+  users    User[]
+  products Product[]
+
+  @@map("organizations")
+}
+
+model Product {
+  id               String       @id @default(cuid())
+  name             String
+  casNumber        String?      @map("cas_number")
+  molecularFormula String?      @map("molecular_formula")
+  synonyms         String[]     @default([])
+  industryType     IndustryType @map("industry_type")
+  compositionJson  Json?        @map("composition_json")
+  createdAt        DateTime     @default(now()) @map("created_at")
+  updatedAt        DateTime     @updatedAt @map("updated_at")
+
+  organizationId String       @map("organization_id")
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  createdById String @map("created_by")
+  createdBy   User   @relation("CreatedByUser", fields: [createdById], references: [id], onDelete: Cascade)
+
+  hazardClassifications HazardClassification[]
+  chemicalProperties    ChemicalProperty[]
+  sdsDocuments          SdsDocument[]
+
+  @@index([casNumber])
+  @@index([industryType])
+  @@index([organizationId])
+  @@map("products")
+}
+
+model HazardClassification {
+  id                     String         @id @default(cuid())
+  regulation             RegulationType
+  hazardClass            String         @map("hazard_class")
+  hazardCategory         String         @map("hazard_category")
+  hazardStatement        String         @map("hazard_statement")
+  precautionaryStatement String         @map("precautionary_statement")
+  pictogramCodes         String[]       @default([]) @map("pictogram_codes")
+  signalWord             SignalWord     @map("signal_word")
+  rationale              String?        @map("rationale")
+  source                 String         @default("manual") @map("source")
+
+  productId String  @map("product_id")
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@index([productId])
+  @@map("hazard_classifications")
+}
+
+model ChemicalProperty {
+  id           String  @id @default(cuid())
+  propertyName String  @map("property_name")
+  value        String
+  unit         String?
+  source       String?
+
+  productId String  @map("product_id")
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@index([productId])
+  @@map("chemical_properties")
+}
+
+model SdsDocument {
+  id              String         @id @default(cuid())
+  version         Int            @default(1)
+  regulationType  RegulationType @map("regulation_type")
+  language        String         @default("en")
+  status          SdsStatus      @default(DRAFT)
+  contentJson     Json?          @map("content_json")
+  generatedPdfUrl String?        @map("generated_pdf_url")
+  createdAt       DateTime       @default(now()) @map("created_at")
+
+  productId String  @map("product_id")
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  createdById String @map("created_by")
+  createdBy   User   @relation("SdsCreatedByUser", fields: [createdById], references: [id], onDelete: Cascade)
+
+  @@unique([productId, regulationType, version])
+  @@index([productId])
+  @@map("sds_documents")
+}
+
+model IndustrySchema {
+  id                  String       @id @default(cuid())
+  industryType        IndustryType @unique @map("industry_type")
+  requiredFieldsJson  Json         @map("required_fields_json")
+  optionalFieldsJson  Json         @map("optional_fields_json")
+  validationRulesJson Json         @map("validation_rules_json")
+
+  @@map("industry_schemas")
+}
+
+model ChemicalCache {
+  id           String   @id @default(cuid())
+  lookupKey    String   @unique @map("lookup_key")
+  lookupType   String   @map("lookup_type")
+  cid          Int?
+  responseJson Json     @map("response_json")
+  fetchedAt    DateTime @default(now()) @map("fetched_at")
+  expiresAt    DateTime @map("expires_at")
+
+  @@index([lookupKey])
+  @@index([expiresAt])
+  @@map("chemical_cache")
+}

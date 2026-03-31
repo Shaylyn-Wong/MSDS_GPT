@@ -1,0 +1,78 @@
+{{#if hazardStatements.length}}
+<h3>{{#if (eq regulationType "CHINA_GB")}}危险性说明{{else}}Hazard Statements{{/if}}</h3>
+<table class="phrase-table">
+  <thead>
+    <tr>
+      <th class="phrase-code">{{#if (eq regulationType "CHINA_GB")}}编号{{else}}Code{{/if}}</th>
+      <th>{{#if (eq regulationType "CHINA_GB")}}说明{{else}}Statement{{/if}}</th>
+    </tr>
+  </thead>
+  <tbody>
+    {{#each hazardStatements}}
+      <tr>
+        <td class="phrase-code">{{code}}</td>
+        <td>{{text}}</td>
+      </tr>
+    {{/each}}
+  </tbody>
+</table>
+{{/if}}
+
+{{#if hasPrecautionary}}
+<h3>{{#if (eq regulationType "CHINA_GB")}}防范说明{{else}}Precautionary Statements{{/if}}</h3>
+
+{{#if precautionaryStatements.prevention.length}}
+<p class="phrase-group-header">{{#if (eq regulationType "CHINA_GB")}}预防{{else}}Prevention{{/if}}</p>
+<table class="phrase-table">
+  <tbody>
+    {{#each precautionaryStatements.prevention}}
+      <tr><td class="phrase-code">{{code}}</td><td>{{text}}</td></tr>
+    {{/each}}
+  </tbody>
+</table>
+{{/if}}
+
+{{#if precautionaryStatements.response.length}}
+<p class="phrase-group-header">{{#if (eq regulationType "CHINA_GB")}}应急响应{{else}}Response{{/if}}</p>
+<table class="phrase-table">
+  <tbody>
+    {{#each precautionaryStatements.response}}
+      <tr><td class="phrase-code">{{code}}</td><td>{{text}}</td></tr>
+    {{/each}}
+  </tbody>
+</table>
+{{/if}}
+
+{{#if precautionaryStatements.storage.length}}
+<p class="phrase-group-header">{{#if (eq regulationType "CHINA_GB")}}储存{{else}}Storage{{/if}}</p>
+<table class="phrase-table">
+  <tbody>
+    {{#each precautionaryStatements.storage}}
+      <tr><td class="phrase-code">{{code}}</td><td>{{text}}</td></tr>
+    {{/each}}
+  </tbody>
+</table>
+{{/if}}
+
+{{#if precautionaryStatements.disposal.length}}
+<p class="phrase-group-header">{{#if (eq regulationType "CHINA_GB")}}废弃处置{{else}}Disposal{{/if}}</p>
+<table class="phrase-table">
+  <tbody>
+    {{#each precautionaryStatements.disposal}}
+      <tr><td class="phrase-code">{{code}}</td><td>{{text}}</td></tr>
+    {{/each}}
+  </tbody>
+</table>
+{{/if}}
+
+{{#if precautionaryStatements.general.length}}
+<p class="phrase-group-header">{{#if (eq regulationType "CHINA_GB")}}一般{{else}}General{{/if}}</p>
+<table class="phrase-table">
+  <tbody>
+    {{#each precautionaryStatements.general}}
+      <tr><td class="phrase-code">{{code}}</td><td>{{text}}</td></tr>
+    {{/each}}
+  </tbody>
+</table>
+{{/if}}
+{{/if}}

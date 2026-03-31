@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <title>安全数据表 - {{metadata.productName}}</title>
+  <style>{{{styles}}}</style>
+</head>
+<body class="sds-document CHINA_GB">
+
+{{> header}}
+
+<!-- 第1部分 化学品及企业标识 -->
+<section class="sds-section" id="section-1">
+  <h2>{{section1_identification.sectionTitle}}</h2>
+  <div class="section-content">
+    <div class="field-row"><span class="field-label">化学品中文名称:</span><span class="field-value">{{section1_identification.productName}}</span></div>
+    <div class="field-row"><span class="field-label">CAS号:</span><span class="field-value">{{section1_identification.casNumber}}</span></div>
+    <div class="field-row"><span class="field-label">分子式:</span><span class="field-value">{{section1_identification.molecularFormula}}</span></div>
+    <div class="field-row"><span class="field-label">别名:</span><span class="field-value">{{section1_identification.synonyms}}</span></div>
+    <div class="field-row"><span class="field-label">用途:</span><span class="field-value">{{section1_identification.recommendedUse}}</span></div>
+    <h3>企业信息</h3>
+    <div class="field-row"><span class="field-label">供应商名称:</span><span class="field-value">{{section1_identification.supplierName}}</span></div>
+    <div class="field-row"><span class="field-label">地址:</span><span class="field-value">{{section1_identification.supplierAddress}}</span></div>
+    <div class="field-row"><span class="field-label">电话:</span><span class="field-value">{{section1_identification.supplierPhone}}</span></div>
+    <div class="field-row"><span class="field-label">电子邮件:</span><span class="field-value">{{section1_identification.supplierEmail}}</span></div>
+    <div class="field-row"><span class="field-label">应急电话:</span><span class="field-value">{{section1_identification.emergencyPhone}}</span></div>
+    {{#if section1_identification.gbNote}}
+      <p class="regulatory-note">{{section1_identification.gbNote}}</p>
+    {{/if}}
+  </div>
+</section>
+
+<!-- 第2部分 危险性概述 -->
+<section class="sds-section" id="section-2">
+  <h2>{{section2_hazardIdentification.sectionTitle}}</h2>
+  <div class="section-content">
+    {{#if section2_hazardIdentification.hasClassifications}}
+      {{#if section2_hazardIdentification.hasSignalWord}}
+        <div class="signal-word {{section2_hazardIdentification.signalWordRaw}}">{{section2_hazardIdentification.signalWord}}</div>
+      {{/if}}
+      {{> pictograms pictograms=section2_hazardIdentification.pictograms}}
+      {{> phrase-table
+          hazardStatements=section2_hazardIdentification.hazardStatements
+          precautionaryStatements=section2_hazardIdentification.precautionaryStatements
+          hasPrecautionary=section2_hazardIdentification.hasPrecautionary
+          regulationType=regulationType}}
+    {{else}}
+      <p class="no-data">无可用数据</p>
+    {{/if}}
+  </div>
+</section>
+
+<!-- 第3部分 成分/组成信息 -->
+<section class="sds-section" id="section-3">
+  <h2>{{section3_composition.sectionTitle}}</h2>
+  <div class="section-content">
+    {{#if section3_composition.hasComposition}}
+      {{#if section3_composition.isMixture}}
+        <p><strong>混合物</strong></p>
+        <table class="sds-table">
+          <thead>
+            <tr>
+              <th>组分名称</th>
+              <th>CAS号</th>
+              <th>含量 (%)</th>
+              <th>用途</th>
+            </tr>
+          </thead>
+          <tbody>
+            {{#each section3_composition.components}}
+              <tr>
+                <td>{{name}}</td>
+                <td>{{casNumber}}</td>
+                <td class="numeric">{{percentage}}</td>
+                <td>{{role}}</td>
+              </tr>
+            {{/each}}
+          </tbody>
+        </table>
+      {{else}}
+        <p><strong>纯品</strong></p>
+        <div class="field-row"><span class="field-label">CAS号:</span><span class="field-value">{{section3_composition.productCas}}</span></div>
+        <div class="field-row"><span class="field-label">分子式:</span><span class="field-value">{{section3_composition.productFormula}}</span></div>
+      {{/if}}
+    {{else}}
+      <p class="no-data">无可用数据</p>
+    {{/if}}
+  </div>
+</section>
+
+<!-- 第4部分 急救措施 -->
+<section class="sds-section" id="section-4">
+  <h2>{{section4_firstAidMeasures.sectionTitle}}</h2>
+  <div class="section-content">
+    <div class="field-row"><span class="field-label">吸入:</span><span class="field-value">{{section4_firstAidMeasures.inhalation}}</span></div>
+    <div class="field-row"><span class="field-label">皮肤接触:</span><span class="field-value">{{section4_firstAidMeasures.skinContact}}</span></div>
+    <div class="field-row"><span class="field-label">眼睛接触:</span><span class="field-value">{{section4_firstAidMeasures.eyeContact}}</span></div>
+    <div class="field-row"><span class="field-label">食入:</span><span class="field-value">{{section4_firstAidMeasures.ingestion}}</span></div>
+    <div class="field-row"><span class="field-label">症状:</span><span class="field-value">{{section4_firstAidMeasures.symptoms}}</span></div>
+    <div class="field-row"><span class="field-label">医疗注意事项:</span><span class="field-value">{{section4_firstAidMeasures.medicalAttention}}</span></div>
+  </div>
+</section>
+
+<!-- 第5部分 消防措施 -->
+<section class="sds-section" id="section-5">
+  <h2>{{section5_firefightingMeasures.sectionTitle}}</h2>
+  <div class="section-content">
+    <div class="field-row"><span class="field-label">适用灭火剂:</span><span class="field-value">{{section5_firefightingMeasures.extinguishingMedia}}</span></div>
+    <div class="field-row"><span class="field-label">不适用灭火剂:</span><span class="field-value">{{section5_firefightingMeasures.unsuitable}}</span></div>
+    <div class="field-row"><span class="field-label">特殊危险性:</span><span class="field-value">{{section5_firefightingMeasures.hazards}}</span></div>
+    <div class="field-row"><span class="field-label">闪点:</span><span class="field-value">{{formatProp section5_firefightingMeasures.flashPoint}}</span></div>
+    <div class="field-row"><span class="field-label">自燃温度:</span><span class="field-value">{{formatProp section5_firefightingMeasures.autoIgnitionTemp}}</span></div>
+    <div class="field-row"><span class="field-label">消防人员防护:</span><span class="field-value">{{section5_firefightingMeasures.protectiveEquipment}}</span></div>
+  </div>
+</section>
+
+<!-- 第6部分 泄漏应急处理 -->
+<section class="sds-section" id="section-6">
+  <h2>{{section6_accidentalRelease.sectionTitle}}</h2>
+  <div class="section-content">
+    <div class="field-row"><span class="field-label">人员防护:</span><span class="field-value">{{section6_accidentalRelease.personalPrecautions}}</span></div>
+    <div class="field-row"><span class="field-label">环境保护:</span><span class="field-value">{{section6_accidentalRelease.environmentalPrecautions}}</span></div>
+    <div class="field-row"><span class="field-label">围堵:</span><span class="field-value">{{section6_accidentalRelease.containment}}</span></div>
+    <div class="field-row"><span class="field-label">清理:</span><span class="field-value">{{section6_accidentalRelease.cleanup}}</span></div>
+  </div>
+</section>
+
+<!-- 第7部分 操作处置与储存 -->
+<section class="sds-section" id="section-7">
+  <h2>{{section7_handlingAndStorage.sectionTitle}}</h2>
+  <div class="section-content">
+    <div class="field-row"><span class="field-label">操作注意事项:</span><span class="field-value">{{section7_handlingAndStorage.handlingPrecautions}}</span></div>
+    <div class="field-row"><span class="field-label">储存条件:</span><span class="field-value">{{section7_handlingAndStorage.storageConditions}}</span></div>
+    <div class="field-row"><span class="field-label">不相容材料:</span><span class="field-value">{{section7_handlingAndStorage.incompatibleMaterials}}</span></div>
+  </div>
+</section>
+
+<!-- 第8部分 接触控制/个体防护 -->
+<section class="sds-section" id="section-8">
+  <h2>{{section8_exposureControls.sectionTitle}}</h2>
+  <div class="section-content">
+    <div class="field-row"><span class="field-label">职业接触限值:</span><span class="field-value">{{section8_exposureControls.occupationalExposureLimits}}</span></div>
+    <div class="field-row"><span class="field-label">工程控制:</span><span class="field-value">{{section8_exposureControls.engineeringControls}}</span></div>
+    <div class="field-row"><span class="field-label">个体防护装备:</span><span class="field-value">{{section8_exposureControls.ppe}}</span></div>
+    <div class="field-row"><span class="field-label">呼吸防护:</span><span class="field-value">{{section8_exposureControls.respiratoryProtection}}</span></div>
+    <div class="field-row"><span class="field-label">手部防护:</span><span class="field-value">{{section8_exposureControls.handProtection}}</span></div>
+    <div class="field-row"><span class="field-label">眼部防护:</span><span class="field-value">{{section8_exposureControls.eyeProtection}}</span></div>
+    <div class="field-row"><span class="field-label">皮肤防护:</span><span class="field-value">{{section8_exposureControls.skinProtection}}</span></div>
+  </div>
+</section>
+
+<!-- 第9部分 理化特性 -->
+<section class="sds-section" id="section-9">
+  <h2>{{section9_physicalChemicalProperties.sectionTitle}}</h2>
+  <div class="section-content">
+    <div class="field-row"><span class="field-label">外观与性状:</span><span class="field-value">{{section9_physicalChemicalProperties.physicalState}}</span></div>
+    <div class="field-row"><span class="field-label">颜色:</span><span class="field-value">{{section9_physicalChemicalProperties.color}}</span></div>
+    <div class="field-row"><span class="field-label">气味:</span><span class="field-value">{{section9_physicalChemicalProperties.odor}}</span></div>
+    <div class="field-row"><span class="field-label">熔点:</span><span class="field-value">{{formatProp section9_physicalChemicalProperties.meltingPoint}}</span></div>
+    <div class="field-row"><span class="field-label">沸点:</span><span class="field-value">{{formatProp section9_physicalChemicalProperties.boilingPoint}}</span></div>
+    <div class="field-row"><span class="field-label">闪点:</span><span class="field-value">{{formatProp section9_physicalChemicalProperties.flashPoint}}</span></div>
+    <div class="field-row"><span class="field-label">密度:</span><span class="field-value">{{formatProp section9_physicalChemicalProperties.density}}</span></div>
+    <div class="field-row"><span class="field-label">溶解性:</span><span class="field-value">{{section9_physicalChemicalProperties.solubility}}</span></div>
+    <div class="field-row"><span class="field-label">pH值:</span><span class="field-value">{{section9_physicalChemicalProperties.pH}}</span></div>
+    <div class="field-row"><span class="field-label">蒸气压:</span><span class="field-value">{{formatProp section9_physicalChemicalProperties.vaporPressure}}</span></div>
+    <div class="field-row"><span class="field-label">粘度:</span><span class="field-value">{{formatProp section9_physicalChemicalProperties.viscosity}}</span></div>
+  </div>
+</section>
+
+<!-- 第10部分 稳定性和反应性 -->
+<section class="sds-section" id="section-10">
+  <h2>{{section10_stabilityReactivity.sectionTitle}}</h2>
+  <div class="section-content">
+    <div class="field-row"><span class="field-label">稳定性:</span><span class="field-value">{{section10_stabilityReactivity.stability}}</span></div>
+    <div class="field-row"><span class="field-label">应避免的条件:</span><span class="field-value">{{section10_stabilityReactivity.conditionsToAvoid}}</span></div>
+    <div class="field-row"><span class="field-label">不相容材料:</span><span class="field-value">{{section10_stabilityReactivity.incompatibleMaterials}}</span></div>
+    <div class="field-row"><span class="field-label">危险分解产物:</span><span class="field-value">{{section10_stabilityReactivity.hazardousDecomposition}}</span></div>
+  </div>
+</section>
+
+<!-- 第11部分 毒理学信息 -->
+<section class="sds-section" id="section-11">
+  <h2>{{section11_toxicologicalInfo.sectionTitle}}</h2>
+  <div class="section-content">
+    <div class="field-row"><span class="field-label">接触途径:</span><span class="field-value">{{section11_toxicologicalInfo.routesOfExposure}}</span></div>
+    <div class="field-row"><span class="field-label">急性毒性:</span><span class="field-value">{{section11_toxicologicalInfo.acuteToxicity}}</span></div>
+    <div class="field-row"><span class="field-label">慢性影响:</span><span class="field-value">{{section11_toxicologicalInfo.chronicEffects}}</span></div>
+    <div class="field-row"><span class="field-label">致癌性:</span><span class="field-value">{{section11_toxicologicalInfo.carcinogenicity}}</span></div>
+    <div class="field-row"><span class="field-label">生殖毒性:</span><span class="field-value">{{section11_toxicologicalInfo.reproductiveToxicity}}</span></div>
+  </div>
+</section>
+
+<!-- 第12部分 生态学信息 -->
+<section class="sds-section" id="section-12">
+  <h2>{{section12_ecologicalInfo.sectionTitle}}</h2>
+  <div class="section-content">
+    <div class="field-row"><span class="field-label">生态毒性:</span><span class="field-value">{{section12_ecologicalInfo.ecotoxicity}}</span></div>
+    <div class="field-row"><span class="field-label">持久性:</span><span class="field-value">{{section12_ecologicalInfo.persistence}}</span></div>
+    <div class="field-row"><span class="field-label">生物富集性:</span><span class="field-value">{{section12_ecologicalInfo.bioaccumulation}}</span></div>
+    <div class="field-row"><span class="field-label">土壤中迁移性:</span><span class="field-value">{{section12_ecologicalInfo.mobility}}</span></div>
+  </div>
+</section>
+
+<!-- 第13部分 废弃处置 -->
+<section class="sds-section" id="section-13">
+  <h2>{{section13_disposalConsiderations.sectionTitle}}</h2>
+  <div class="section-content">
+    <div class="field-row"><span class="field-label">废弃方法:</span><span class="field-value">{{section13_disposalConsiderations.disposalMethods}}</span></div>
+    <div class="field-row"><span class="field-label">废物代码:</span><span class="field-value">{{section13_disposalConsiderations.wasteCode}}</span></div>
+  </div>
+</section>
+
+<!-- 第14部分 运输信息 -->
+<section class="sds-section" id="section-14">
+  <h2>{{section14_transportInfo.sectionTitle}}</h2>
+  <div class="section-content">
+    <div class="field-row"><span class="field-label">UN编号:</span><span class="field-value">{{section14_transportInfo.unNumber}}</span></div>
+    <div class="field-row"><span class="field-label">正式运输名称:</span><span class="field-value">{{section14_transportInfo.properShippingName}}</span></div>
+    <div class="field-row"><span class="field-label">运输危险类别:</span><span class="field-value">{{section14_transportInfo.transportHazardClass}}</span></div>
+    <div class="field-row"><span class="field-label">包装类别:</span><span class="field-value">{{section14_transportInfo.packingGroup}}</span></div>
+  </div>
+</section>
+
+<!-- 第15部分 法规信息 -->
+<section class="sds-section" id="section-15">
+  <h2>{{section15_regulatoryInfo.sectionTitle}}</h2>
+  <div class="section-content">
+    <div class="field-row"><span class="field-label">适用法规:</span><span class="field-value">{{section15_regulatoryInfo.regulationLabel}}</span></div>
+    {{#if section15_regulatoryInfo.gbNote}}
+      <p class="regulatory-note">{{section15_regulatoryInfo.gbNote}}</p>
+    {{/if}}
+  </div>
+</section>
+
+<!-- 第16部分 其他信息 -->
+<section class="sds-section" id="section-16">
+  <h2>{{section16_otherInfo.sectionTitle}}</h2>
+  <div class="section-content">
+    <div class="field-row"><span class="field-label">修订日期:</span><span class="field-value">{{section16_otherInfo.revisionDate}}</span></div>
+    <div class="field-row"><span class="field-label">版本:</span><span class="field-value">{{section16_otherInfo.version}}</span></div>
+    <div class="field-row"><span class="field-label">编制单位:</span><span class="field-value">{{section16_otherInfo.preparedBy}}</span></div>
+    <p class="regulatory-note">{{section16_otherInfo.disclaimer}}</p>
+  </div>
+</section>
+
+{{> footer}}
+
+</body>
+</html>

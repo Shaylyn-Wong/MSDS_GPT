@@ -1,0 +1,15 @@
+{{#if pictograms.length}}
+<div class="pictogram-grid">
+  {{#each pictograms}}
+    <div class="pictogram-container">
+      <div class="pictogram-item">
+        {{#if svgContent}}
+          {{{svgContent}}}
+        {{else}}
+          <img src="{{svgPath}}" alt="{{name}}" />
+        {{/if}}
+      </div>
+    </div>
+  {{/each}}
+</div>
+{{/if}}

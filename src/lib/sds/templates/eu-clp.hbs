@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Safety Data Sheet - {{metadata.productName}}</title>
+  <style>{{{styles}}}</style>
+</head>
+<body class="sds-document EU_CLP">
+
+{{> header}}
+
+<!-- Section 1 -->
+<section class="sds-section" id="section-1">
+  <h2>Section 1: {{section1_identification.sectionTitle}}</h2>
+  <div class="section-content">
+    <h3>1.1 Product identifier</h3>
+    <div class="field-row"><span class="field-label">Product Name:</span><span class="field-value">{{section1_identification.productName}}</span></div>
+    <div class="field-row"><span class="field-label">CAS Number:</span><span class="field-value">{{section1_identification.casNumber}}</span></div>
+    <div class="field-row"><span class="field-label">Molecular Formula:</span><span class="field-value">{{section1_identification.molecularFormula}}</span></div>
+    {{#if section1_identification.ufi}}
+      <div class="field-row"><span class="field-label">UFI:</span><span class="field-value">{{section1_identification.ufi}}</span></div>
+    {{/if}}
+    <h3>1.2 Relevant identified uses and uses advised against</h3>
+    <div class="field-row"><span class="field-label">Identified Uses:</span><span class="field-value">{{section1_identification.recommendedUse}}</span></div>
+    <div class="field-row"><span class="field-label">Uses Advised Against:</span><span class="field-value">{{section1_identification.restrictionsOnUse}}</span></div>
+    <h3>1.3 Details of the supplier</h3>
+    <div class="field-row"><span class="field-label">Company:</span><span class="field-value">{{section1_identification.supplierName}}</span></div>
+    <div class="field-row"><span class="field-label">Address:</span><span class="field-value">{{section1_identification.supplierAddress}}</span></div>
+    <div class="field-row"><span class="field-label">Phone:</span><span class="field-value">{{section1_identification.supplierPhone}}</span></div>
+    <div class="field-row"><span class="field-label">Email:</span><span class="field-value">{{section1_identification.supplierEmail}}</span></div>
+    <h3>1.4 Emergency telephone number</h3>
+    <div class="field-row"><span class="field-label">Emergency Phone:</span><span class="field-value">{{section1_identification.emergencyPhone}}</span></div>
+    {{#if section1_identification.annex2Note}}
+      <p class="regulatory-note">{{section1_identification.annex2Note}}</p>
+    {{/if}}
+  </div>
+</section>
+
+<!-- Section 2 -->
+<section class="sds-section" id="section-2">
+  <h2>Section 2: {{section2_hazardIdentification.sectionTitle}}</h2>
+  <div class="section-content">
+    {{#if section2_hazardIdentification.hasClassifications}}
+      <h3>2.1 Classification of the substance or mixture</h3>
+      <p><strong>Classification according to Regulation (EC) No 1272/2008 [CLP]:</strong></p>
+      {{#each section2_hazardIdentification.classifications}}
+        <div class="field-row"><span class="field-label">{{hazardClass}}:</span><span class="field-value">{{hazardCategory}} — {{hazardStatement}}</span></div>
+      {{/each}}
+      <h3>2.2 Label elements</h3>
+      <p><strong>Labelling according to Regulation (EC) No 1272/2008:</strong></p>
+      {{#if section2_hazardIdentification.hasSignalWord}}
+        <div class="signal-word {{section2_hazardIdentification.signalWordRaw}}">{{section2_hazardIdentification.signalWord}}</div>
+      {{/if}}
+      {{> pictograms pictograms=section2_hazardIdentification.pictograms}}
+      {{> phrase-table
+          hazardStatements=section2_hazardIdentification.hazardStatements
+          precautionaryStatements=section2_hazardIdentification.precautionaryStatements
+          hasPrecautionary=section2_hazardIdentification.hasPrecautionary
+          regulationType=regulationType}}
+      <h3>2.3 Other hazards</h3>
+      <p class="no-data">No additional hazards identified.</p>
+    {{else}}
+      <p class="no-data">Not classified as hazardous according to Regulation (EC) No 1272/2008.</p>
+    {{/if}}
+  </div>
+</section>
+
+<!-- Section 3 -->
+<section class="sds-section" id="section-3">
+  <h2>Section 3: {{section3_composition.sectionTitle}}</h2>
+  <div class="section-content">
+    {{#if section3_composition.hasComposition}}
+      {{#if section3_composition.isMixture}}
+        <h3>3.2 Mixtures</h3>
+        <table class="sds-table">
+          <thead>
+            <tr>
+              <th>Substance Name</th>
+              <th>CAS Number</th>
+              <th>Concentration (%)</th>
+              <th>Classification (CLP)</th>
+            </tr>
+          </thead>
+          <tbody>
+            {{#each section3_composition.components}}
+              <tr>
+                <td>{{name}}</td>
+                <td>{{casNumber}}</td>
+                <td class="numeric">{{percentage}}</td>
+                <td>{{role}}</td>
+              </tr>
+            {{/each}}
+          </tbody>
+        </table>
+      {{else}}
+        <h3>3.1 Substance</h3>
+        <div class="field-row"><span class="field-label">CAS Number:</span><span class="field-value">{{section3_composition.productCas}}</span></div>
+        <div class="field-row"><span class="field-label">Molecular Formula:</span><span class="field-value">{{section3_composition.productFormula}}</span></div>
+      {{/if}}
+    {{else}}
+      <p class="no-data">{{section3_composition.noDataText}}</p>
+    {{/if}}
+  </div>
+</section>
+
+<!-- Sections 4-14: Standard structure -->
+<section class="sds-section" id="section-4">
+  <h2>Section 4: {{section4_firstAidMeasures.sectionTitle}}</h2>
+  <div class="section-content">
+    <h3>4.1 Description of first aid measures</h3>
+    <div class="field-row"><span class="field-label">Inhalation:</span><span class="field-value">{{section4_firstAidMeasures.inhalation}}</span></div>
+    <div class="field-row"><span class="field-label">Skin Contact:</span><span class="field-value">{{section4_firstAidMeasures.skinContact}}</span></div>
+    <div class="field-row"><span class="field-label">Eye Contact:</span><span class="field-value">{{section4_firstAidMeasures.eyeContact}}</span></div>
+    <div class="field-row"><span class="field-label">Ingestion:</span><span class="field-value">{{section4_firstAidMeasures.ingestion}}</span></div>
+    <h3>4.2 Most important symptoms and effects</h3>
+    <p>{{section4_firstAidMeasures.symptoms}}</p>
+    <h3>4.3 Indication of any immediate medical attention needed</h3>
+    <p>{{section4_firstAidMeasures.medicalAttention}}</p>
+  </div>
+</section>
+
+<section class="sds-section" id="section-5">
+  <h2>Section 5: {{section5_firefightingMeasures.sectionTitle}}</h2>
+  <div class="section-content">
+    <div class="field-row"><span class="field-label">Suitable Extinguishing Media:</span><span class="field-value">{{section5_firefightingMeasures.extinguishingMedia}}</span></div>
+    <div class="field-row"><span class="field-label">Unsuitable Extinguishing Media:</span><span class="field-value">{{section5_firefightingMeasures.unsuitable}}</span></div>
+    <div class="field-row"><span class="field-label">Specific Hazards:</span><span class="field-value">{{section5_firefightingMeasures.hazards}}</span></div>
+    <div class="field-row"><span class="field-label">Flash Point:</span><span class="field-value">{{formatProp section5_firefightingMeasures.flashPoint}}</span></div>
+    <div class="field-row"><span class="field-label">Protective Equipment:</span><span class="field-value">{{section5_firefightingMeasures.protectiveEquipment}}</span></div>
+  </div>
+</section>
+
+<section class="sds-section" id="section-6">
+  <h2>Section 6: {{section6_accidentalRelease.sectionTitle}}</h2>
+  <div class="section-content">
+    <div class="field-row"><span class="field-label">Personal Precautions:</span><span class="field-value">{{section6_accidentalRelease.personalPrecautions}}</span></div>
+    <div class="field-row"><span class="field-label">Environmental Precautions:</span><span class="field-value">{{section6_accidentalRelease.environmentalPrecautions}}</span></div>
+    <div class="field-row"><span class="field-label">Containment/Cleanup:</span><span class="field-value">{{section6_accidentalRelease.containment}}</span></div>
+  </div>
+</section>
+
+<section class="sds-section" id="section-7">
+  <h2>Section 7: {{section7_handlingAndStorage.sectionTitle}}</h2>
+  <div class="section-content">
+    <h3>7.1 Precautions for safe handling</h3>
+    <p>{{section7_handlingAndStorage.handlingPrecautions}}</p>
+    <h3>7.2 Conditions for safe storage</h3>
+    <p>{{section7_handlingAndStorage.storageConditions}}</p>
+    <div class="field-row"><span class="field-label">Incompatible Materials:</span><span class="field-value">{{section7_handlingAndStorage.incompatibleMaterials}}</span></div>
+    <h3>7.3 Specific end use(s)</h3>
+    <p>{{section7_handlingAndStorage.specificEndUses}}</p>
+  </div>
+</section>
+
+<section class="sds-section" id="section-8">
+  <h2>Section 8: {{section8_exposureControls.sectionTitle}}</h2>
+  <div class="section-content">
+    <h3>8.1 Control parameters</h3>
+    <div class="field-row"><span class="field-label">OELs:</span><span class="field-value">{{section8_exposureControls.occupationalExposureLimits}}</span></div>
+    <h3>8.2 Exposure controls</h3>
+    <div class="field-row"><span class="field-label">Engineering Controls:</span><span class="field-value">{{section8_exposureControls.engineeringControls}}</span></div>
+    <div class="field-row"><span class="field-label">Respiratory Protection:</span><span class="field-value">{{section8_exposureControls.respiratoryProtection}}</span></div>
+    <div class="field-row"><span class="field-label">Hand Protection:</span><span class="field-value">{{section8_exposureControls.handProtection}}</span></div>
+    <div class="field-row"><span class="field-label">Eye/Face Protection:</span><span class="field-value">{{section8_exposureControls.eyeProtection}}</span></div>
+    <div class="field-row"><span class="field-label">Skin Protection:</span><span class="field-value">{{section8_exposureControls.skinProtection}}</span></div>
+  </div>
+</section>
+
+<section class="sds-section" id="section-9">
+  <h2>Section 9: {{section9_physicalChemicalProperties.sectionTitle}}</h2>
+  <div class="section-content">
+    <div class="field-row"><span class="field-label">Appearance:</span><span class="field-value">{{section9_physicalChemicalProperties.physicalState}}</span></div>
+    <div class="field-row"><span class="field-label">Colour:</span><span class="field-value">{{section9_physicalChemicalProperties.color}}</span></div>
+    <div class="field-row"><span class="field-label">Odour:</span><span class="field-value">{{section9_physicalChemicalProperties.odor}}</span></div>
+    <div class="field-row"><span class="field-label">Melting Point:</span><span class="field-value">{{formatProp section9_physicalChemicalProperties.meltingPoint}}</span></div>
+    <div class="field-row"><span class="field-label">Boiling Point:</span><span class="field-value">{{formatProp section9_physicalChemicalProperties.boilingPoint}}</span></div>
+    <div class="field-row"><span class="field-label">Flash Point:</span><span class="field-value">{{formatProp section9_physicalChemicalProperties.flashPoint}}</span></div>
+    <div class="field-row"><span class="field-label">Relative Density:</span><span class="field-value">{{formatProp section9_physicalChemicalProperties.density}}</span></div>
+    <div class="field-row"><span class="field-label">Solubility:</span><span class="field-value">{{section9_physicalChemicalProperties.solubility}}</span></div>
+    <div class="field-row"><span class="field-label">pH:</span><span class="field-value">{{section9_physicalChemicalProperties.pH}}</span></div>
+    <div class="field-row"><span class="field-label">Vapour Pressure:</span><span class="field-value">{{formatProp section9_physicalChemicalProperties.vaporPressure}}</span></div>
+    <div class="field-row"><span class="field-label">Viscosity:</span><span class="field-value">{{formatProp section9_physicalChemicalProperties.viscosity}}</span></div>
+    <div class="field-row"><span class="field-label">Partition Coefficient:</span><span class="field-value">{{section9_physicalChemicalProperties.partitionCoefficient}}</span></div>
+  </div>
+</section>
+
+<section class="sds-section" id="section-10">
+  <h2>Section 10: {{section10_stabilityReactivity.sectionTitle}}</h2>
+  <div class="section-content">
+    <div class="field-row"><span class="field-label">Chemical Stability:</span><span class="field-value">{{section10_stabilityReactivity.stability}}</span></div>
+    <div class="field-row"><span class="field-label">Conditions to Avoid:</span><span class="field-value">{{section10_stabilityReactivity.conditionsToAvoid}}</span></div>
+    <div class="field-row"><span class="field-label">Incompatible Materials:</span><span class="field-value">{{section10_stabilityReactivity.incompatibleMaterials}}</span></div>
+    <div class="field-row"><span class="field-label">Hazardous Decomposition Products:</span><span class="field-value">{{section10_stabilityReactivity.hazardousDecomposition}}</span></div>
+  </div>
+</section>
+
+<section class="sds-section" id="section-11">
+  <h2>Section 11: {{section11_toxicologicalInfo.sectionTitle}}</h2>
+  <div class="section-content">
+    <div class="field-row"><span class="field-label">Acute Toxicity:</span><span class="field-value">{{section11_toxicologicalInfo.acuteToxicity}}</span></div>
+    <div class="field-row"><span class="field-label">Skin Corrosion/Irritation:</span><span class="field-value">{{section11_toxicologicalInfo.sensitization}}</span></div>
+    <div class="field-row"><span class="field-label">Carcinogenicity:</span><span class="field-value">{{section11_toxicologicalInfo.carcinogenicity}}</span></div>
+    <div class="field-row"><span class="field-label">Reproductive Toxicity:</span><span class="field-value">{{section11_toxicologicalInfo.reproductiveToxicity}}</span></div>
+    <div class="field-row"><span class="field-label">STOT-SE/RE:</span><span class="field-value">{{section11_toxicologicalInfo.chronicEffects}}</span></div>
+  </div>
+</section>
+
+<section class="sds-section" id="section-12">
+  <h2>Section 12: {{section12_ecologicalInfo.sectionTitle}}</h2>
+  <div class="section-content">
+    <div class="field-row"><span class="field-label">Toxicity:</span><span class="field-value">{{section12_ecologicalInfo.ecotoxicity}}</span></div>
+    <div class="field-row"><span class="field-label">Persistence/Degradability:</span><span class="field-value">{{section12_ecologicalInfo.persistence}}</span></div>
+    <div class="field-row"><span class="field-label">Bioaccumulative Potential:</span><span class="field-value">{{section12_ecologicalInfo.bioaccumulation}}</span></div>
+    <div class="field-row"><span class="field-label">Mobility in Soil:</span><span class="field-value">{{section12_ecologicalInfo.mobility}}</span></div>
+  </div>
+</section>
+
+<section class="sds-section" id="section-13">
+  <h2>Section 13: {{section13_disposalConsiderations.sectionTitle}}</h2>
+  <div class="section-content">
+    <div class="field-row"><span class="field-label">Waste Treatment Methods:</span><span class="field-value">{{section13_disposalConsiderations.disposalMethods}}</span></div>
+    <div class="field-row"><span class="field-label">EWC Waste Code:</span><span class="field-value">{{section13_disposalConsiderations.wasteCode}}</span></div>
+  </div>
+</section>
+
+<section class="sds-section" id="section-14">
+  <h2>Section 14: {{section14_transportInfo.sectionTitle}}</h2>
+  <div class="section-content">
+    <div class="field-row"><span class="field-label">UN Number:</span><span class="field-value">{{section14_transportInfo.unNumber}}</span></div>
+    <div class="field-row"><span class="field-label">Proper Shipping Name:</span><span class="field-value">{{section14_transportInfo.properShippingName}}</span></div>
+    <div class="field-row"><span class="field-label">Transport Hazard Class:</span><span class="field-value">{{section14_transportInfo.transportHazardClass}}</span></div>
+    <div class="field-row"><span class="field-label">Packing Group:</span><span class="field-value">{{section14_transportInfo.packingGroup}}</span></div>
+    <div class="field-row"><span class="field-label">Environmental Hazards:</span><span class="field-value">{{section14_transportInfo.environmentalHazards}}</span></div>
+  </div>
+</section>
+
+<section class="sds-section" id="section-15">
+  <h2>Section 15: {{section15_regulatoryInfo.sectionTitle}}</h2>
+  <div class="section-content">
+    <h3>15.1 Safety, health and environmental regulations</h3>
+    <div class="field-row"><span class="field-label">Regulation:</span><span class="field-value">{{section15_regulatoryInfo.regulationLabel}}</span></div>
+    <div class="field-row"><span class="field-label">REACH Status:</span><span class="field-value">{{section15_regulatoryInfo.reachStatus}}</span></div>
+    {{#if section15_regulatoryInfo.clpNote}}
+      <p class="regulatory-note">{{section15_regulatoryInfo.clpNote}}</p>
+    {{/if}}
+    {{#if section15_regulatoryInfo.reachNote}}
+      <p class="regulatory-note">{{section15_regulatoryInfo.reachNote}}</p>
+    {{/if}}
+  </div>
+</section>
+
+<section class="sds-section" id="section-16">
+  <h2>Section 16: {{section16_otherInfo.sectionTitle}}</h2>
+  <div class="section-content">
+    <div class="field-row"><span class="field-label">Revision Date:</span><span class="field-value">{{section16_otherInfo.revisionDate}}</span></div>
+    <div class="field-row"><span class="field-label">Version:</span><span class="field-value">{{section16_otherInfo.version}}</span></div>
+    <div class="field-row"><span class="field-label">Prepared By:</span><span class="field-value">{{section16_otherInfo.preparedBy}}</span></div>
+    <p class="regulatory-note">{{section16_otherInfo.disclaimer}}</p>
+  </div>
+</section>
+
+{{> footer}}
+
+</body>
+</html>

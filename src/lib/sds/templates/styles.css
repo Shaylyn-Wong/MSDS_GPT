@@ -1,0 +1,291 @@
+/* SDS Document Styles — Print-optimized for A4 */
+
+@page {
+  size: A4;
+  margin: 20mm 15mm 25mm 15mm;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body.sds-document {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 10pt;
+  line-height: 1.4;
+  color: #000;
+  background: #fff;
+  max-width: 210mm;
+  margin: 0 auto;
+  padding: 15mm;
+}
+
+body.sds-document.CHINA_GB {
+  font-family: "Microsoft YaHei", "PingFang SC", SimSun, Arial, sans-serif;
+}
+
+/* ─── Header ─────────────────────────────────────────────────────────────── */
+
+.sds-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  border-bottom: 3px solid #000;
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+}
+
+.company-logo {
+  max-height: 60px;
+  max-width: 120px;
+  object-fit: contain;
+}
+
+.company-info {
+  flex: 1;
+}
+
+.company-name {
+  font-size: 14pt;
+  font-weight: bold;
+  margin-bottom: 2px;
+}
+
+.company-info p {
+  font-size: 8pt;
+  color: #333;
+  margin: 1px 0;
+}
+
+.document-title {
+  text-align: right;
+}
+
+.document-title h1 {
+  font-size: 14pt;
+  font-weight: bold;
+  letter-spacing: 1px;
+  margin-bottom: 4px;
+}
+
+.document-title p {
+  font-size: 10pt;
+  color: #333;
+}
+
+/* ─── Sections ───────────────────────────────────────────────────────────── */
+
+.sds-section {
+  margin-bottom: 12px;
+  page-break-inside: avoid;
+}
+
+.sds-section h2 {
+  font-size: 11pt;
+  font-weight: bold;
+  border-bottom: 2px solid #000;
+  padding-bottom: 3px;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+
+.sds-section h3 {
+  font-size: 10pt;
+  font-weight: bold;
+  margin: 8px 0 4px;
+}
+
+.section-content {
+  padding-left: 4px;
+}
+
+/* ─── Field rows ─────────────────────────────────────────────────────────── */
+
+.field-row {
+  display: flex;
+  margin-bottom: 3px;
+  font-size: 10pt;
+}
+
+.field-label {
+  font-weight: bold;
+  min-width: 200px;
+  flex-shrink: 0;
+}
+
+.field-value {
+  flex: 1;
+}
+
+/* ─── Tables ─────────────────────────────────────────────────────────────── */
+
+.sds-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 6px 0;
+  font-size: 9pt;
+}
+
+.sds-table th,
+.sds-table td {
+  border: 1px solid #333;
+  padding: 4px 6px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.sds-table th {
+  background-color: #e8e8e8;
+  font-weight: bold;
+  font-size: 9pt;
+}
+
+.sds-table td.numeric {
+  text-align: right;
+}
+
+/* ─── Pictograms ─────────────────────────────────────────────────────────── */
+
+.pictogram-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 8px 0;
+  align-items: flex-start;
+}
+
+.pictogram-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.pictogram-item {
+  width: 64px;
+  height: 64px;
+  border: 2px solid #c00;
+  transform: rotate(45deg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+}
+
+.pictogram-item svg,
+.pictogram-item img {
+  width: 44px;
+  height: 44px;
+  transform: rotate(-45deg);
+}
+
+/* ─── Signal Word ────────────────────────────────────────────────────────── */
+
+.signal-word {
+  font-size: 14pt;
+  font-weight: bold;
+  margin: 8px 0;
+}
+
+.signal-word.DANGER {
+  color: #c00;
+}
+
+.signal-word.WARNING {
+  color: #e67e00;
+}
+
+/* ─── Phrase Tables ──────────────────────────────────────────────────────── */
+
+.phrase-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 6px 0;
+  font-size: 9pt;
+}
+
+.phrase-table th,
+.phrase-table td {
+  border: 1px solid #999;
+  padding: 3px 6px;
+  text-align: left;
+}
+
+.phrase-table th {
+  background-color: #f0f0f0;
+  font-weight: bold;
+}
+
+.phrase-table .phrase-code {
+  width: 60px;
+  font-family: monospace;
+  font-weight: bold;
+}
+
+.phrase-group-header {
+  font-weight: bold;
+  font-size: 9pt;
+  margin: 8px 0 4px;
+  color: #333;
+}
+
+/* ─── Footer ─────────────────────────────────────────────────────────────── */
+
+.sds-footer {
+  border-top: 2px solid #000;
+  padding-top: 8px;
+  margin-top: 16px;
+  font-size: 8pt;
+  color: #333;
+  display: flex;
+  justify-content: space-between;
+}
+
+.sds-footer .footer-left,
+.sds-footer .footer-right {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sds-footer .footer-right {
+  text-align: right;
+}
+
+/* ─── Regulatory Notes ───────────────────────────────────────────────────── */
+
+.regulatory-note {
+  background: #f8f8f8;
+  border-left: 3px solid #666;
+  padding: 6px 10px;
+  margin: 6px 0;
+  font-size: 9pt;
+  font-style: italic;
+}
+
+/* ─── No Data ────────────────────────────────────────────────────────────── */
+
+.no-data {
+  color: #888;
+  font-style: italic;
+}
+
+/* ─── Print Adjustments ──────────────────────────────────────────────────── */
+
+@media print {
+  body.sds-document {
+    padding: 0;
+    max-width: none;
+  }
+
+  .sds-section {
+    page-break-inside: avoid;
+  }
+
+  a {
+    color: #000;
+    text-decoration: none;
+  }
+}

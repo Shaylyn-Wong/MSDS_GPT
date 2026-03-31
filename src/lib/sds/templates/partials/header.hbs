@@ -1,0 +1,22 @@
+<header class="sds-header">
+  {{#if metadata.organizationLogo}}
+    <img src="{{metadata.organizationLogo}}" alt="{{metadata.organizationName}}" class="company-logo" />
+  {{/if}}
+  <div class="company-info">
+    <h1 class="company-name">{{metadata.organizationName}}</h1>
+    {{#with section1_identification}}
+      {{#if supplierAddress}}<p>{{supplierAddress}}</p>{{/if}}
+      {{#if supplierPhone}}<p>Tel: {{supplierPhone}}</p>{{/if}}
+      {{#if supplierEmail}}<p>Email: {{supplierEmail}}</p>{{/if}}
+      {{#if supplierWebsite}}<p>{{supplierWebsite}}</p>{{/if}}
+    {{/with}}
+  </div>
+  <div class="document-title">
+    {{#if (eq metadata.regulationType "CHINA_GB")}}
+      <h1>安全数据表</h1>
+    {{else}}
+      <h1>SAFETY DATA SHEET</h1>
+    {{/if}}
+    <p>{{metadata.productName}}</p>
+  </div>
+</header>
