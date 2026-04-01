@@ -1,9 +1,9 @@
 <header class="sds-header">
   {{#if metadata.organizationLogo}}
-    <img src="{{metadata.organizationLogo}}" alt="{{metadata.organizationName}}" class="company-logo" />
+    <img src="{{metadata.organizationLogo}}" alt="{{section1_identification.supplierName}}" class="company-logo" />
   {{/if}}
   <div class="company-info">
-    <h1 class="company-name">{{metadata.organizationName}}</h1>
+    <h1 class="company-name">{{section1_identification.supplierName}}</h1>
     {{#with section1_identification}}
       {{#if supplierAddress}}<p>{{supplierAddress}}</p>{{/if}}
       {{#if supplierPhone}}<p>Tel: {{supplierPhone}}</p>{{/if}}

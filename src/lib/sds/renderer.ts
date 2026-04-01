@@ -51,10 +51,11 @@ function registerHelpers() {
   );
 
   // Format property with unit: {{formatProp prop}}
+  // Falls back to section's noDataText (supports Chinese "无可用数据" for CHINA_GB)
   Handlebars.registerHelper(
     "formatProp",
-    (prop: { value: string; unit: string | null } | null) => {
-      if (!prop) return "No data available";
+    function (this: Record<string, unknown>, prop: { value: string; unit: string | null } | null) {
+      if (!prop) return (this as { noDataText?: string }).noDataText ?? "No data available";
       return prop.unit ? `${prop.value} ${prop.unit}` : prop.value;
     },
   );
@@ -155,6 +156,7 @@ export function renderSds(
     ...content,
     styles: stylesCache,
     regulationType,
+    noDataText: regulationType === "CHINA_GB" ? "无可用数据" : "No data available",
     section2_hazardIdentification: {
       ...section2,
       hasPrecautionary: !!hasPrecautionary,

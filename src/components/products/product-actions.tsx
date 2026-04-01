@@ -72,9 +72,9 @@ export function ProductActions({ productId, productName }: ProductActionsProps) 
             {isDuplicating ? "Duplicating..." : "Duplicate"}
           </DropdownMenuItem>
           <DropdownMenuItem asChild>
-            <Link href={`/sds/${productId}/preview`}>
+            <Link href={`/products/${productId}#sds`}>
               <FileText className="mr-2 h-4 w-4" />
-              Generate SDS
+              View SDS
             </Link>
           </DropdownMenuItem>
           <DropdownMenuSeparator />

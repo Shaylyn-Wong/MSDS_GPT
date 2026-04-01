@@ -1,0 +1,16 @@
+[Unit]
+Description=MSDGPT Next.js Application
+After=network.target postgresql.service redis-server.service
+
+[Service]
+Type=simple
+User=lawong
+Group=lawong
+WorkingDirectory=/home/lawong/MSDGPT
+ExecStart=/usr/bin/node /home/lawong/MSDGPT/node_modules/.bin/next start -p 3000
+Restart=always
+RestartSec=5
+EnvironmentFile=/home/lawong/MSDGPT/.env
+
+[Install]
+WantedBy=multi-user.target

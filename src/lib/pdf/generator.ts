@@ -30,8 +30,8 @@ function buildFooterTemplate(
   revisionDate: string,
 ): string {
   return `
-    <div style="width:100%; font-size:8px; font-family:Arial,sans-serif; color:#333; padding:0 15mm; display:flex; justify-content:space-between;">
-      <span>${productName} — v${version}</span>
+    <div style="width:100%; font-size:8px; font-family:Arial,'Noto Sans CJK SC',sans-serif; color:#333; padding:0 15mm; display:flex; justify-content:space-between;">
+      <span>${productName} — ${version === 0 ? "Draft" : `v${version}`}</span>
       <span>Revision: ${revisionDate}</span>
       <span>Page <span class="pageNumber"></span> of <span class="totalPages"></span></span>
     </div>
